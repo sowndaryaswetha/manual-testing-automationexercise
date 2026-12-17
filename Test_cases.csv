@@ -1,0 +1,99 @@
+﻿TC ID,Feature,Field,Test case,Expected result,Result,Bug ID,Notes
+SU-01,Signup,Name,Name field empty,"Error message, form not submitted",Pass,,
+SU-02,Signup,Name,Numbers only (12345),Rejected with an error,Fail,17,
+SU-03,Signup,Name,Symbols only (@#$%),Rejected with an error,Fail,17,
+SU-04,Signup,Name,Spaces only,Rejected with an error,Fail,17,
+SU-05,Signup,Name,Very long text (100+ characters),Rejected or limited with an error,Fail,17,
+SU-06,Signup,Name,Normal name (Ravi Kumar),Accepted,Pass,,
+SU-07,Signup,Email,Email field empty,"Error message, form not submitted",Pass,,
+SU-08,Signup,Email,"Wrong format (abc, abc@, abc@gmail)",Error message,Pass,,
+SU-09,Signup,Email,Already registered email,Error that the email already exists,Pass,,
+SU-10,Signup,Email,Uppercase email (TEST@Gmail.com) for an existing lowercase email,Treated as the same email,Pass,,Verified: an uppercase email is treated as the same email
+SU-11,Signup,Password,Password field empty,"Error message, form not submitted",Pass,,
+SU-12,Signup,Password,"Weak password (123, a)",Rejected with password rules,Fail,1,
+SU-13,Signup,Password,Very long password,Rejected or limited with an error,Fail,1,
+SU-14,Signup,Password,Spaces only,Rejected with an error,Fail,1,
+SU-15,Signup,Password,Password is masked while typing,Characters shown as dots,Pass,18,"Masked correctly, but there is no show/hide password option (improvement)"
+SU-16,Signup,All fields,"Name, email and password all empty",Error for each empty field,Pass,,Error is shown for the first field only
+SU-17,Signup,Date of birth,Invalid date (Feb 30) and future date,Cannot be selected,Fail,19,Year list ends at 2021
+SU-18,Signup,"Mobile, Pincode",Letters in mobile and pincode,Rejected with an error,Fail,"2, 3",
+SU-19,Signup,"Mobile, Pincode",Very long numbers,Length limited with an error,Fail,"2, 3",Accepts unlimited length
+SU-20,Signup,Address form,"Required fields empty (first name, address, state, city)","Error message, form not submitted",Pass,,
+SU-21,Signup,Country,Country dropdown works,Options can be selected,Pass,,
+SU-22,Signup,After signup,Account Created message,Message is shown,Pass,,
+SU-23,Signup,After signup,Click Continue,"Goes to Home page, logged in",Pass,,
+SU-24,Signup,After signup,Header shows Logged in as [name],Correct name is shown,Pass,,
+SU-25,Signup,After signup,Browser back button,No duplicate account or resubmit,Pass,,
+SU-26,Signup,After signup,Sign up again with the same details,Error that the account exists,Pass,,
+LG-01,Login,"Email, Password",Both fields empty,"Error message, login blocked",Pass,,
+LG-02,Login,Email,"Email empty, valid password","Error message, login blocked",Pass,,Login is blocked when the email is empty. Accepted as expected behaviour
+LG-03,Login,Password,"Password empty, valid email","Error message, login blocked",Pass,,
+LG-04,Login,Password,"Valid email, wrong password",Error that the login details are incorrect,Pass,,
+LG-05,Login,Email,Email that is not registered,Error that the login details are incorrect,Pass,,
+LG-06,Login,Email,"Wrong email format (abc, abc@)",Error message,Pass,,
+LG-07,Login,Email,Registered email typed in uppercase,Login works (or a clear error),Pass,,"Email login is not case sensitive, which is the normal behaviour"
+LG-08,Login,Email,Extra spaces before or after the email,Spaces trimmed or a clear error,Pass,,Login works with extra spaces (spaces are trimmed)
+LG-09,Login,Login,Valid email and password,"Goes to Home page, logged in as the user's name",Pass,,Login worked during logout testing
+LG-10,Login,Login,Press Enter to submit the form,Form submits like the Login button,Pass,,
+LG-11,Login,Session,Refresh the page after login,User stays logged in,Pass,,
+LG-12,Login,Logout,Click Logout,Goes to the login page,Pass,,
+LG-13,Login,Logout,Browser back button after logout,The logged-in state is not shown,Pass,,"Back button shows the logged-out Home page, which is normal browser history behaviour"
+LG-14,Login,Session,Open the Login page while already logged in,Redirected to Home or a message is shown,Pass,,Login page opens when already logged in. Accepted as expected behaviour
+PR-01,Products,Search,Search a valid term (top),Matching products are listed,Pass,,
+PR-02,Products,Search,"Same term in uppercase and lowercase (TOP, top)",Same results,Pass,,
+PR-03,Products,Search,Product that does not exist (xyzabc),A No results found message,Fail,8,
+PR-04,Products,Search,Symbols only (@#$%),A No results found message,Fail,8,
+PR-05,Products,Search,Very long text (100+ characters),A No results found message,Fail,8,
+PR-06,Products,Search,Numbers only (12345),A No results found message,Fail,8,
+PR-07,Products,Search,Spaces only,Shows all products like an empty search,Pass,,
+PR-08,Products,Search,HTML text (<b>test</b>),Shown as plain text,Pass,,
+PR-09,Products,Search,Clear or reset the search,A clear option to see all products again,Fail,7,
+PR-10,Products,Filter,Kids > Dress,Only dresses are listed,Fail,9,Shorts and tops are also listed
+PR-11,Products,Filter,Women and Men categories (all subcategories),Only matching products are listed,Pass,,
+PR-12,Products,Filter,Brand filter,Only products of that brand are listed,Pass,,
+PR-13,Products,Listing,Product images load for all products,All images load every time,Fail,6,Intermittent. Images loaded in the latest check
+PR-14,Products,Listing,Name and price shown for every product,Name and price visible and correct,Pass,,
+PR-15,Products,Listing,Hover over a product,"Image stays visible, no duplicate Add to cart",Fail,4,Improvement suggestion
+PR-16,Products,Listing,Add to cart from the listing,Item added with quantity 1,Pass,,
+PR-17,Products,Listing,"Popup after Add to cart (Continue Shopping, View Cart)",Both buttons work,Pass,,
+PR-18,Products,Listing,Click View Product,Opens the details page of the same product,Pass,,
+PR-19,Products,Details,Details page information,"Image, name, category, price, availability, condition and brand are shown",Pass,,
+PR-20,Products,Details,Quantity -999,Rejected with an error,Fail,10,
+PR-21,Products,Details,Quantity 0,Rejected with an error,Fail,11,The item is added to the cart with quantity 0
+PR-22,Products,Details,Quantity with letters (abc),Not allowed,Pass,,
+PR-23,Products,Details,Quantity 1.5 or empty,An error message is shown,Fail,12,
+PR-24,Products,Details,Quantity 9999,"Added, total is correct",Pass,,
+PR-25,Products,Details,Add to cart from the details page,Correct quantity added,Pass,,
+PR-26,Products,Review,Submit a valid review,Success message is shown,Pass,,
+PR-27,Products,Review,Review with empty fields or a wrong email,Error message,Pass,,
+PR-28,Products,Details,Open a product page with a product ID that does not exist,An error or not found page,Fail,20,Shows a product page without an image instead of an error
+PR-29,Products,Listing,Grid alignment and spacing of product cards,Cards aligned in even rows with consistent spacing,Fail,5,Seen on the Home page Features Items
+PR-30,Products,Listing,Same product listed twice,No duplicate products,Pass,,
+PR-31,Products,Listing,Price format on all products,Same format everywhere (Rs. 500),Pass,,
+PR-32,Products,Filter,Brand count matches the number of listed products,Count and listed products match,Pass,,Please confirm this result
+PR-33,Products,Filter,Heading after selecting a filter,Heading shows the selected category or brand,Pass,,
+PR-34,Products,Filter,Use category and brand filter together,Both filters can be combined,,,"Not possible, each filter works separately"
+PR-35,Products,Filter,Browser back button after a filter,Goes back to the previous page,Pass,,
+PR-36,Products,Mobile view,Product cards in mobile view (F12),Cards display correctly,Pass,,
+PR-37,Products,Mobile view,Category and brand filters in mobile view,Filters can be used,Pass,,Reviewed. Accepted as expected behaviour
+PR-38,Products,Details,Price on the details page,Same price as on the listing page,Pass,,
+PR-39,Products,Details,Browser back button on the details page,Goes back to the listing page,Pass,,
+PR-40,Products,Details,Product image clarity and zoom option,Clear image with a way to view it larger,Pass,,No zoom option. Accepted as expected behaviour
+PR-41,Products,Details,"Popup after Add to cart (Continue Shopping, View Cart)",Both buttons work,Pass,,
+PR-42,Products,Mobile view,Details page layout in mobile view (F12),"Quantity, button and review form display correctly",Pass,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
