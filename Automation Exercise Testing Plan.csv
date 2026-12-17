@@ -1,0 +1,27 @@
+﻿Order,Area,What to check,Day,Status,Notes
+1,Signup,"Empty fields, invalid email, existing email, weak password",Day 1,Done,"• 26 test cases: 16 Pass, 10 Fail
+• Bugs: 1, 2, 3, 17, 18, 19
+• Details in the Test Cases and Bug Log tabs"
+2,Login,"Wrong password, empty fields, back button after logout",Day 1,Done,"• 14 test cases: all Pass
+• No bugs found"
+3,Products,"Search (empty, symbols, long text), category filters, product detail page",Day 1,Done,"• 42 test cases (PR-01 to PR-42)
+• Bugs: 4, 5, 6, 7, 8, 9, 10, 11, 12, 20
+• Details in the Test Cases and Bug Log tabs"
+4,Cart,"Add, remove, quantity change, total calculation",Day 2,Done,"• Pass: add to cart from listing and details page adds the correct quantity
+• Pass: letters in quantity are not allowed
+• Pass: quantity 9999 works and the total is correct
+• Pass: per-product total is correct
+• Pass: remove item and empty cart message
+• Bug 10: negative quantity (-999) gives negative quantity and total
+• Bug 11: quantity 0 is added to the cart
+• Bug 12: decimal or empty quantity gives no action and no error message
+• Bug 13: remove (X) icon is not clearly visible
+• Bug 14: no option to change quantity in the cart
+• Bug 15: overall cart total is not displayed"
+5,Checkout,"Address details, order summary, payment form validation (demo card only)",Day 2,Done,• Checkout flow works correctly (Pass)
+6,Contact Us,"Empty submit, wrong email, file upload",Day 2,Done,"• Bug 16: form submits with only the email filled
+• No other issues found"
+7,Test Cases / API pages,"Links work, content is correct",Day 3,Done,"• All checked and working fine
+• No issues found"
+8,UI,"Typos, alignment, mobile view (F12), broken links",Day 3,Done,"• All checked and working fine
+• No issues found"
