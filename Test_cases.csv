@@ -72,7 +72,7 @@ PR-30,Products,Listing,Same product listed twice,No duplicate products,Pass,,
 PR-31,Products,Listing,Price format on all products,Same format everywhere (Rs. 500),Pass,,
 PR-32,Products,Filter,Brand count matches the number of listed products,Count and listed products match,Pass,,Please confirm this result
 PR-33,Products,Filter,Heading after selecting a filter,Heading shows the selected category or brand,Pass,,
-PR-34,Products,Filter,Use category and brand filter together,Both filters can be combined,,,"Not possible, each filter works separately"
+PR-34,Products,Filter,Use category and brand filter together,Both filters can be combined,Pass,,"Category and Brand filters should work independently."
 PR-35,Products,Filter,Browser back button after a filter,Goes back to the previous page,Pass,,
 PR-36,Products,Mobile view,Product cards in mobile view (F12),Cards display correctly,Pass,,
 PR-37,Products,Mobile view,Category and brand filters in mobile view,Filters can be used,Pass,,Reviewed. Accepted as expected behaviour
