@@ -12,7 +12,7 @@ This project demonstrates my understanding of manual software testing, including
 | Testing Type | Manual Testing |
 | Browser | Google Chrome |
 | Platform | Desktop and Mobile View (Chrome DevTools) |
-| Test Cases Written | 82 |
+| Test Cases Written | 83 |
 | Test Areas | Signup, Login and Products |
 | Reported Issues | 20 |
 
@@ -29,7 +29,7 @@ This project demonstrates my understanding of manual software testing, including
 | File | Description |
 |---|---|
 | Bug_Log.md | Bug reports with reproduction steps, expected and actual results, severity and screenshots |
-| Test_cases.csv | 82 test cases with expected results and execution status |
+| Test_cases.csv | 83 test cases with expected results and execution status |
 | Test_Plan.csv | Testing scope and planned activities |
 | Summary.csv | Test and bug summary |
 
